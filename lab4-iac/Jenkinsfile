@@ -15,7 +15,9 @@ pipeline {
   stages { 
     stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } } 
     stage('IaC Scan') { steps { sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' } } 
-    stage('Plan')     { step{dir('lab4-iac'){script{def destroy = params.ACTION == 'destroy' ? '-destroy' : '' sh"terraform plan -input-false ${destroyFlag} -out tf.plan"}} } } 
+    stage('Plan')     { step{dir('lab4-iac'){script{def destroy = params.ACTION == 'destroy' ? '-destroy' : '' 
+    sh"terraform plan -input-false ${destroyFlag} -out tf.plan"}} } } 
     stage('Approve')  { steps { input message: "Apply this plan (${params.ACTION}) to Azure?" } } 
-    stage('Apply')    { step{dir('lab4-iac'){script{def destroy = params.ACTION == 'destroy' ? '-destroy' : '' sh"terraform apply -input-false ${destroyFlag} -out tf.plan"}} } } 
+    stage('Apply')    { step{dir('lab4-iac'){script{def destroy = params.ACTION == 'destroy' ? '-destroy' : '' 
+    sh"terraform apply -input-false ${destroyFlag} -out tf.plan"}} } } 
   } 
